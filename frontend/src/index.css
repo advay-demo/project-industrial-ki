@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-panel-extreme {
+    @apply bg-surface/40 backdrop-blur-xl border border-white/10 shadow-glass rounded-2xl;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .premium-hover {
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .premium-hover:hover {
+    @apply shadow-glow-primary transform -translate-y-1 border-primary/50 bg-surface/60;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+  background-color: #030305;
+  color: #ffffff;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #030305;
+}
+
+/* Background animated orbs */
+.bg-orb-1, .bg-orb-2, .bg-orb-3 {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.bg-orb-1 {
+  width: 500px; height: 500px;
+  background: #00f0ff;
+  top: -100px; left: -100px;
+  animation: blob 12s infinite alternate;
+}
+.bg-orb-2 {
+  width: 400px; height: 400px;
+  background: #b026ff;
+  bottom: -50px; right: -50px;
+  animation: blob 15s infinite alternate-reverse;
+}
+.bg-orb-3 {
+  width: 600px; height: 600px;
+  background: #0044ff;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: blob 20s infinite;
+}
